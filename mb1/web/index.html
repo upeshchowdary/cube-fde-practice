@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seller Stock Alert</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%232467a8'/%3E%3Cpath fill='%23fff' d='M4 8h2v4H4zM7 5h2v7H7zM10 3h2v9h-2z'/%3E%3C/svg%3E">
+  <link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <h1>Seller Stock Alert</h1>
+    <p class="file"><span id="file-name">products.csv</span>
+      <button type="button" class="link" id="skipped-button" popovertarget="skipped" hidden></button>
+      <button type="button" class="link" id="use-sample" hidden>Back to products.csv</button></p>
+    <div class="actions">
+      <button type="button" class="button" id="open">Open CSV</button>
+      <input type="file" id="file" accept=".csv,text/csv" hidden>
+      <button type="button" class="button" id="download" disabled>Download report</button>
+      <button type="button" class="button primary" id="copy" disabled><span id="copy-text">Copy order list</span></button>
+    </div>
+  </header>
+
+  <div class="skipped" id="skipped" popover>
+    <h3>Rows left out of the report</h3>
+    <p>Fix them in the file, then open it again.</p>
+    <ul id="skipped-rows"></ul>
+  </div>
+
+  <main>
+    <p class="problem" id="problem" role="alert" hidden></p>
+    <div class="intro">
+      <div>
+        <h2 id="headline">Reading your stock</h2>
+        <p id="subline"></p>
+      </div>
+      <div class="settings" id="settings" hidden>
+        <div class="setting">
+          <label for="safety">Safety days</label>
+          <input type="range" id="safety-range" min="0" max="30" value="7" aria-label="Safety days">
+          <input type="number" id="safety" min="0" max="365" value="7">
+        </div>
+        <div class="setting">
+          <label for="cover">Days an order lasts</label>
+          <input type="range" id="cover-range" min="1" max="90" value="30" aria-label="Days an order lasts">
+          <input type="number" id="cover" min="1" max="365" value="30">
+        </div>
+        <button type="button" class="link" id="reset" hidden>Reset</button>
+      </div>
+    </div>
+
+    <div id="work" hidden>
+      <dl class="numbers" id="numbers"></dl>
+
+      <div class="charts">
+        <section class="card wide">
+          <header><h3>Missed sales</h3><p id="race-title"></p></header>
+          <p class="legend"><span><i class="late"></i><b id="race-nothing"></b> if you order nothing</span><span><i class="fine"></i><b id="race-plan"></b> if you order on time</span><span class="when" id="race-day"></span></p>
+          <svg id="race" class="race" role="img" tabindex="0" aria-label="Missed sales over time. Use the left and right arrow keys to read each day."></svg>
+        </section>
+
+        <section class="card">
+          <header><h3>Stock status</h3><p>Choose one to filter the list</p></header>
+          <div class="status-chart">
+            <div class="ring"><svg id="ring" viewBox="0 0 120 120" aria-hidden="true"></svg><p><strong id="ring-total"></strong>products</p></div>
+            <div class="status-list" id="status-list" role="group" aria-label="Filter the list by status"></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <header><h3>Products running out</h3><p>In each week, if you order nothing</p></header>
+          <div class="weeks" id="weeks" role="img"></div>
+        </section>
+
+        <section class="card wide">
+          <header><h3>Stock left against delivery time</h3><p>Drag the amber line to change the safety days</p></header>
+          <p class="legend"><span><i class="late"></i>Runs out before a delivery</span><span><i class="soon"></i>Order today</span><span><i class="fine"></i>Enough stock</span><span>A larger circle sells faster</span></p>
+          <svg id="risk-map" class="risk-map" role="img" aria-label="Every product by days of stock left and delivery time. The list below has the same numbers."></svg>
+        </section>
+
+        <section class="card wide">
+          <header><h3>What to order today</h3><p id="orders-title"></p></header>
+          <div class="orders" id="orders"></div>
+        </section>
+      </div>
+
+      <section class="products" id="products" aria-label="Products">
+        <div class="card list" id="list">
+          <div class="tools">
+            <div class="filters" id="filters" role="group" aria-label="Show">
+              <button type="button" data-filter="all">All <span></span></button>
+              <button type="button" data-filter="late">Already late <span></span></button>
+              <button type="button" data-filter="soon">Order today <span></span></button>
+              <button type="button" data-filter="fine">Order later <span></span></button>
+              <button type="button" data-filter="idle">Not selling <span></span></button>
+            </div>
+            <input type="search" id="search" placeholder="Find a product or SKU" aria-label="Find a product or SKU">
+          </div>
+          <div class="cursor" id="cursor"></div>
+          <table>
+            <thead>
+              <tr id="heads">
+                <th scope="col"><button type="button" data-sort="name">Product</button></th>
+                <th scope="col" class="number"><button type="button" data-sort="cover">Days left</button></th>
+                <th scope="col" class="calendar-head"><span class="hidden">Calendar</span>
+                  <div class="dates" id="dates" aria-hidden="true"></div>
+                  <output class="day" id="day-tag" aria-hidden="true" hidden></output></th>
+                <th scope="col" class="number"><button type="button" data-sort="order">Order</button></th>
+              </tr>
+            </thead>
+          </table>
+          <div class="dayline" id="dayline" hidden></div>
+          <p class="empty" id="empty" hidden>No products match. Try another name or status.</p>
+          <ul class="key">
+            <li><i class="k-stock"></i>In stock</li><li><i class="k-gap"></i>Out of stock</li><li><i class="k-plan"></i>Your order</li>
+            <li><i class="k-arrival"></i>Delivery if you order today</li><li><i class="k-safety"></i>Safety days</li>
+          </ul>
+        </div>
+
+        <dialog class="card detail" id="detail" aria-labelledby="detail-name">
+          <button type="button" class="link close" id="close">Close</button>
+          <h3 id="detail-name"></h3>
+          <p class="sku" id="detail-sku"></p>
+          <p class="answer" id="ticket"><span id="answer-word"></span><strong id="answer"></strong></p>
+          <p class="reason" id="reason"></p>
+          <figure class="forecast" id="forecast">
+            <figcaption><span id="forecast-title"></span><output id="forecast-day"></output></figcaption>
+            <svg viewBox="0 0 344 166" id="chart" role="img" tabindex="0">
+              <defs><pattern id="stripes" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2" height="7" class="stripe"/></pattern></defs>
+              <rect class="c-gap" id="c-gap" y="32" height="108" fill="url(#stripes)"/>
+              <polygon class="c-plan" id="c-plan"/><polyline class="c-plan-line" id="c-plan-line"/>
+              <polygon class="c-stock" id="c-stock"/><polyline class="c-stock-line" id="c-stock-line"/>
+              <line class="c-base" x1="0" x2="344" y1="140" y2="140"/>
+              <line class="c-event" id="c-event" y1="18" y2="140"/>
+              <text class="c-strong" id="c-event-text" y="13"></text>
+              <text x="0" y="159">Today</text>
+              <text id="c-end" x="344" y="159" text-anchor="end"></text>
+              <g id="c-cross" visibility="hidden"><line class="c-cross" y1="32" y2="140"/><circle r="4.5"/></g>
+            </svg>
+          </figure>
+          <dl class="sum" id="sum"></dl>
+        </dialog>
+      </section>
+    </div>
+  </main>
+
+  <div class="tip" id="tip" hidden></div>
+  <p class="hidden" id="announce" role="status"></p>
+  <div class="drop" id="drop" hidden>Drop your CSV to check it</div>
+</body>
+</html>

@@ -1,0 +1,23 @@
+sku,name,on_hand,daily_units,lead_time_days,days_of_cover,status,order_quantity
+PLT-25,Dinner plate,0,3,14,0.0,REORDER,90
+CND-07,Soy candle,48,9,8,5.3,REORDER,270
+TWL-06,Bath towel,36,6,12,6.0,REORDER,180
+BLK-16,Wool blanket,18,2,25,9.0,REORDER,60
+SOP-21,Olive oil soap,140,11,6,12.7,REORDER,256
+VAS-13,Glass vase,22,1.5,20,14.7,REORDER,45
+BRD-20,Chopping board,64,4,10,16.0,REORDER,96
+CUP-02,Espresso cup,60,3,10,20.0,OK,0
+MUG-01,Stoneware mug,100,5,14,20.0,REORDER,120
+BAG-03,Canvas tote bag,524,25,14,21.0,REORDER,576
+LMP-04,Desk lamp,105,5,14,21.0,OK,0
+TEA-26,Tea towel pair,175,8,9,21.9,OK,0
+NTB-12,Dotted notebook,410,16,9,25.6,OK,0
+BTL-10,Steel water bottle,320,12,18,26.7,OK,0
+RUG-09,Cotton rug,14,0.5,30,28.0,REORDER,15
+TRY-14,Oak serving tray,75,2.5,16,30.0,OK,0
+KET-19,Stovetop kettle,33,1,28,33.0,REORDER,25
+JAR-17,Storage jar,260,7,12,37.1,OK,0
+APR-24,Kitchen apron,88,2,11,44.0,OK,0
+PIL-08,Linen cushion,210,4,21,52.5,OK,0
+CLK-05,Wall clock,40,0,10,,NO SALES,0
+FRM-22,Photo frame,95,0,14,,NO SALES,0

@@ -1,10 +1,27 @@
 sku,name,on_hand,daily_units,lead_time_days
-D4,Clock,40,0,10
-B2,Lamp,105,5,14
-A2,Cup,60,3,10
-C3,Bag,524,25,14
-A1,Mug,100,5,14
-E5,Pen,-3,2,5
-F6,,10,1,5
-G7,Hat,10,five,5
-A1,Mug again,50,5,14
+MUG-01,Stoneware mug,100,5,14
+CUP-02,Espresso cup,60,3,10
+BAG-03,Canvas tote bag,524,25,14
+LMP-04,Desk lamp,105,5,14
+CLK-05,Wall clock,40,0,10
+TWL-06,Bath towel,36,6,12
+CND-07,Soy candle,48,9,8
+PIL-08,Linen cushion,210,4,21
+RUG-09,Cotton rug,14,0.5,30
+BTL-10,Steel water bottle,320,12,18
+PEN-11,Gel pen set,-3,2,5
+NTB-12,Dotted notebook,410,16,9
+VAS-13,Glass vase,22,1.5,20
+TRY-14,Oak serving tray,75,2.5,16
+,Coaster set,90,3,7
+BLK-16,Wool blanket,18,2,25
+JAR-17,Storage jar,260,7,12
+HOK-18,Brass wall hook,150,ten,10
+KET-19,Stovetop kettle,33,1,28
+BRD-20,Chopping board,64,4,10
+SOP-21,Olive oil soap,140,11,6
+FRM-22,Photo frame,95,0,14
+MUG-01,Stoneware mug blue,50,5,14
+APR-24,Kitchen apron,88,2,11
+PLT-25,Dinner plate,0,3,14
+TEA-26,Tea towel pair,175,8,9

@@ -1,0 +1,6 @@
+sku,name,on_hand,daily_units,lead_time_days,days_of_cover,status
+A1,Mug,100,5,14,20.0,REORDER
+A2,Cup,60,3,10,20.0,OK
+C3,Bag,524,25,14,21.0,REORDER
+B2,Lamp,105,5,14,21.0,OK
+D4,Clock,40,0,10,,NO SALES

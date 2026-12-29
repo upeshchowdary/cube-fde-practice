@@ -1,0 +1,10 @@
+sku,name,on_hand,daily_units,lead_time_days
+D4,Clock,40,0,10
+B2,Lamp,105,5,14
+A2,Cup,60,3,10
+C3,Bag,524,25,14
+A1,Mug,100,5,14
+E5,Pen,-3,2,5
+F6,,10,1,5
+G7,Hat,10,five,5
+A1,Mug again,50,5,14
